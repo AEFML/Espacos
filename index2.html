@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onde é a sala? · AEFML</title>
+<meta name="description" content="Encontre salas, anfiteatros e serviços da Faculdade de Medicina de Lisboa e do Hospital de Santa Maria, com indicações passo a passo dentro dos edifícios.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/young-serif@5.3.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bitter@5.3.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bitter@5.3.0/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bitter@5.3.0/600.css">
+<style>
+:root{color-scheme:light;--paper:#eae6dd;--ink:#2d2d2a;--soft:#66645d;--rule:rgba(45,45,42,.22);--teal:#7bb5b2;--sand:#edd286;--serif:"Young Serif",Georgia,serif;--sans:"Bitter",Georgia,serif;--cut:48px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.in{max-width:1120px;margin:0 auto;padding-left:max(18px,5vw);padding-right:max(18px,5vw)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.bar img{height:30px;width:auto;display:block}
+.bar .logo-txt{font-family:var(--serif);font-size:26px;text-decoration:none}
+.bar nav{display:flex;align-items:baseline;gap:22px;font-size:15px}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline}
+.bar .test{color:var(--soft);font-style:italic}
+@media(max-width:520px){.bar .back{display:none}}
+</style>
+<header class="in bar">
+  <a href="https://www.aefml.pt" aria-label="AEFML, página inicial"><img src="https://images.squarespace-cdn.com/content/v1/68fa154b327241169a8cf522/15745886-1fab-41ba-b78b-c94684c254d9/MONO_PRETO_SIMPLES.png?format=500w" alt="AEFML" width="148" height="30" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-txt',textContent:'aefml'}))"></a>
+  <nav><span class="test">Versão de teste</span><a class="back" href="https://www.aefml.pt">Voltar ao site</a></nav>
+</header>
+
+<style>
+.hero{background:var(--ink);color:var(--paper);padding-block:clamp(40px,7vw,80px) calc(var(--cut) + clamp(36px,5vw,56px));clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),50% 100%,0 calc(100% - var(--cut)));position:relative;z-index:2}
+.hero h1{font-size:clamp(44px,7.5vw,80px)}
+.hero .sub{margin:14px 0 30px;max-width:46ch;color:#d6d1c5;font-size:18px}
+.find{max-width:640px;position:relative}
+.find input{width:100%;height:66px;border-radius:999px;border:0;background:var(--paper);color:var(--ink);padding:0 64px 0 28px;font-size:19px}
+.find input::placeholder{color:#7d7a72}
+.find .ico{position:absolute;right:24px;top:21px;pointer-events:none}
+.res{list-style:none;margin:8px 0 0;padding:4px 0;max-width:640px;background:var(--paper);color:var(--ink);border-radius:22px}
+.res:empty{display:none}
+.res li+li{border-top:1px solid var(--rule)}
+.res button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:14px;background:none;border:0;padding:13px 28px;min-height:52px;cursor:pointer;text-align:left}
+.res button:hover,.res button:focus-visible{background:#e0dbcf}
+.res small{color:var(--soft);font-size:14px;white-space:nowrap}
+.res .none{padding:13px 28px;margin:0}
+.hint{margin:18px 0 0;font-size:15px;color:#d6d1c5}
+.hint a{color:var(--paper)}
+</style>
+<section class="hero">
+  <div class="in">
+    <h1>Onde é a sala?</h1>
+    <p class="sub">Salas, anfiteatros e serviços da Faculdade de Medicina e do Hospital de Santa Maria, com o caminho passo a passo lá dentro.</p>
+    <div class="find">
+      <input id="q" type="search" placeholder="Escreva o nome da sala" autocomplete="off" aria-label="Procurar espaço" aria-controls="res">
+      <svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2d2d2a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </div>
+    <ul id="res" class="res" aria-label="Resultados da pesquisa"></ul>
+    <p class="hint">Também pode <a href="#todos">ver todos os espaços por edifício</a>.</p>
+  </div>
+</section>
+
+<style>
+.sign{background:var(--sand);margin-top:calc(-1 * var(--cut));padding-block:calc(var(--cut) + clamp(32px,5vw,56px)) clamp(32px,5vw,52px);position:relative;z-index:1}
+.sign .in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(24px,5vw,72px);align-items:end}
+.kind{margin:0 0 10px;font-size:16px}
+.sign h2{font-size:clamp(40px,6.4vw,72px);max-width:13ch}
+.floor{text-align:right}
+.floor span{display:block;font-size:16px}
+.floor b{display:block;font:400 clamp(110px,17vw,200px)/.82 var(--serif);letter-spacing:-.05em}
+.floor b.word{font-size:clamp(34px,4.5vw,48px);line-height:1.1;letter-spacing:-.02em}
+.facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 36px;margin:28px 0 0;padding-top:14px;border-top:2px solid var(--ink)}
+.facts div{display:flex;gap:10px;align-items:baseline}
+.facts dt{font-size:15px}
+.facts dd{margin:0;font-weight:600}
+.pend{font-weight:400;font-style:italic;color:#6f6440}
+@media(max-width:640px){.sign .in{grid-template-columns:minmax(0,1fr)}.floor{text-align:left;margin-top:22px}}
+</style>
+<section class="sign" id="sala" aria-live="polite">
+  <div class="in">
+    <div>
+      <p class="kind" id="kind"></p>
+      <h2 id="rname"></h2>
+    </div>
+    <p class="floor" id="floor"></p>
+    <dl class="facts" id="facts"></dl>
+  </div>
+</section>
+
+<style>
+.route{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);padding-block:clamp(40px,6vw,72px);align-items:start}
+@media(max-width:820px){.route{grid-template-columns:minmax(0,1fr)}}
+.route h3{font-size:clamp(30px,3.6vw,40px);margin-bottom:22px}
+.from p{margin:0 0 6px;font-size:15px;color:var(--soft)}
+.from ul{list-style:none;margin:0;padding:0}
+.from button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 0;min-height:48px;cursor:pointer;color:var(--soft);line-height:1.3;border-bottom:1px solid var(--rule)}
+.from button small{display:block;font-size:14px;margin-top:2px}
+.from button[aria-pressed=true]{color:var(--ink)}
+.from button[aria-pressed=true] .nm{text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:4px;text-underline-offset:6px}
+.from button:hover .nm{text-decoration:underline;text-underline-offset:6px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px;padding:20px 0 22px;border-top:1px solid var(--rule)}
+.steps li:first-child{border-top:0;padding-top:4px}
+.n{font:400 52px/1 var(--serif);letter-spacing:-.03em}
+.steps p{margin:6px 0 0;font-size:19px;line-height:1.5}
+.steps .todo p{color:var(--soft)}
+.steps em{font-size:15px;color:var(--soft)}
+.steps img{display:block;width:100%;max-width:560px;height:auto;margin-top:14px;border-radius:3px}
+.steps .nophoto{display:block;margin-top:8px;font-size:15px;font-style:italic;color:var(--soft)}
+.steps .end{border-top:2px solid var(--ink)}
+.steps .end .n{color:var(--teal)}
+.steps .end p{font:400 26px/1.2 var(--serif);margin-top:12px}
+.none-yet p{margin:0 0 10px;font-size:19px}
+@media(max-width:480px){.steps li{grid-template-columns:46px minmax(0,1fr)}.n{font-size:42px}}
+.linkbtn{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:3px;text-underline-offset:5px;font-size:17px;min-height:44px}
+</style>
+<main class="in route">
+  <div class="from">
+    <h3>Como chegar</h3>
+    <p>A partir de</p>
+    <ul id="ents"></ul>
+  </div>
+  <ol class="steps" id="steps" aria-label="Passos"></ol>
+</main>
+
+<style>
+.all{background:var(--teal);clip-path:polygon(0 var(--cut),50% 0,100% var(--cut),100% 100%,0 100%);padding-block:calc(var(--cut) + clamp(36px,6vw,64px)) clamp(48px,7vw,80px)}
+.all h2{font-size:clamp(36px,5vw,56px);margin-bottom:34px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px clamp(24px,4vw,56px)}
+.cols h3{font-size:26px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.cols .note{margin:8px 0 6px;font-size:14px}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{border-bottom:1px solid rgba(45,45,42,.3)}
+.cols a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;text-decoration:none;min-height:44px}
+.cols a:hover span:first-child{text-decoration:underline;text-underline-offset:4px}
+.cols a span:last-child{font-family:var(--serif);font-size:15px;white-space:nowrap}
+.cols .later{padding:11px 0;margin:0;font-style:italic}
+</style>
+<section class="all" id="todos">
+  <div class="in">
+    <h2>Todos os espaços</h2>
+    <div class="cols" id="cols"></div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--ink);color:var(--paper);padding-block:40px 48px;font-size:15px}
+.foot .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;align-items:start}
+.foot img{height:28px;width:auto;filter:invert(1) brightness(.92)}
+.foot p{margin:0 0 6px;color:#d6d1c5}
+.foot a{color:var(--paper)}
+</style>
+<footer class="foot">
+  <div class="in">
+    <div>
+      <img src="https://images.squarespace-cdn.com/content/v1/68fa154b327241169a8cf522/15745886-1fab-41ba-b78b-c94684c254d9/MONO_PRETO_SIMPLES.png?format=500w" alt="AEFML" width="138" height="28" onerror="this.remove()">
+      <p style="margin-top:12px">Associação de Estudantes da Faculdade de Medicina de Lisboa</p>
+    </div>
+    <div>
+      <p>Encontrou um caminho errado ou uma sala em falta? Escreva para <a href="mailto:geral@aefml.pt">geral@aefml.pt</a>.</p>
+      <p>Versão de teste: os percursos ainda estão a ser confirmados no local.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="dados">
+{
+  "edificios": [
+    {"id": "central", "nome": "Edifício Central", "nota": "Dentro do Hospital de Santa Maria"},
+    {"id": "egas", "nome": "Edifício Egas Moniz", "nota": "Junto ao Hospital de Santa Maria"},
+    {"id": "reynaldo", "nome": "Edifício Reynaldo dos Santos", "nota": "Ensino e investigação laboratorial"}
+  ],
+  "entradas": [
+    {"id": "hsm", "nome": "Entrada principal do HSM", "lado": "Av. Prof. Egas Moniz", "edificio": "central"},
+    {"id": "gama", "nome": "Entrada da Av. Prof. Gama Pinto", "lado": "Do lado do metro", "edificio": "central"},
+    {"id": "egas", "nome": "Entrada do Edifício Egas Moniz", "lado": "Av. Prof. Egas Moniz", "edificio": "egas"},
+    {"id": "reynaldo", "nome": "Entrada do Edifício Reynaldo dos Santos", "lado": "Por confirmar", "edificio": "reynaldo"}
+  ],
+  "espacos": [
+    {"id": "museu-egas-moniz", "nome": "Museu Egas Moniz", "tipo": "Museu", "edificio": "central", "piso": "6", "acesso": "Elevador 1", "outros": "museu, CEEM, Centro de Estudos Egas Moniz, Nobel",
+     "passos": {"hsm": [
+       {"t": "Entre pela entrada principal do Hospital de Santa Maria.", "ok": true},
+       {"t": "Siga até ao Elevador 1.", "ok": false},
+       {"t": "Suba ao piso 6.", "ok": true},
+       {"t": "À saída do elevador, siga até à porta do museu.", "ok": false}]}},
+    {"id": "sede-aefml", "nome": "Sede da AEFML", "tipo": "Associação de estudantes", "edificio": "central", "piso": "01", "acesso": "", "outros": "AE, AEFML, associação de estudantes",
+     "passos": {"hsm": [
+       {"t": "Entre pela entrada principal do Hospital de Santa Maria.", "ok": true},
+       {"t": "Vá para o piso 01.", "ok": true},
+       {"t": "Do elevador ou da escada até à porta da AEFML.", "ok": false}]}},
+    {"id": "instalacoes", "nome": "Unidade de Instalações e Equipamentos", "tipo": "Serviço", "edificio": "egas", "piso": "0B", "acesso": "", "outros": "instalações, equipamentos, manutenção, avarias",
+     "passos": {"egas": [
+       {"t": "Entre no Edifício Egas Moniz.", "ok": true},
+       {"t": "Vá para o piso 0B.", "ok": true},
+       {"t": "Do elevador ou da escada até à unidade.", "ok": false}]}},
+    {"id": "grande-auditorio-egas-moniz", "nome": "Grande Auditório", "tipo": "Auditório", "edificio": "egas", "piso": "", "acesso": "", "outros": "auditório, anfiteatro, Grande Auditório do Edifício Egas Moniz",
+     "passos": {"egas": [
+       {"t": "Entre no Edifício Egas Moniz.", "ok": true},
+       {"t": "Caminho até ao auditório.", "ok": false}]}},
+    {"id": "edificio-reynaldo-dos-santos", "nome": "Edifício Reynaldo dos Santos", "tipo": "Edifício", "edificio": "reynaldo", "piso": "", "acesso": "", "outros": "Reynaldo dos Santos, laboratórios, investigação",
+     "passos": {}}
+  ]
+}
+</script>
+
+<script>
+{
+const D=JSON.parse(document.getElementById('dados').textContent);
+const B=Object.fromEntries(D.edificios.map(b=>[b.id,b]));
+const E=Object.fromEntries(D.entradas.map(e=>[e.id,e]));
+const R=D.espacos;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=v=>String(v??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const byId=id=>R.find(r=>r.id===id);
+const pend='<span class="pend">por confirmar</span>';
+let cur=null,ent=null;
+
+const entsFor=r=>D.entradas.filter(e=>e.edificio===r.edificio).map(e=>e.id);
+
+function search(q){
+  const w=norm(q).split(/\s+/).filter(Boolean);
+  if(!w.length)return null;
+  return R.filter(r=>{
+    const hay=norm([r.nome,r.outros,r.tipo,B[r.edificio].nome,'piso '+r.piso].join(' '));
+    return w.every(x=>hay.includes(x));
+  }).slice(0,8);
+}
+function showRes(list){
+  if(!list){$('res').innerHTML='';return}
+  $('res').innerHTML=list.length
+    ?list.map(r=>'<li><button type="button" data-id="'+esc(r.id)+'"><span>'+esc(r.nome)+'</span><small>'+esc(B[r.edificio].nome)+(r.piso?' · piso '+esc(r.piso):'')+'</small></button></li>').join('')
+    :'<li><p class="none">Ainda não temos esse espaço. Escreva para geral@aefml.pt e acrescentamos.</p></li>';
+}
+
+function render(){
+  const r=cur,b=B[r.edificio],ks=entsFor(r);
+  if(!ks.includes(ent))ent=ks.find(k=>(r.passos[k]||[]).length)||ks[0];
+  $('kind').textContent=r.tipo;
+  $('rname').textContent=r.nome;
+  $('floor').innerHTML='<span>Piso</span>'+(r.piso?'<b>'+esc(r.piso)+'</b>':'<b class="word">'+(r.tipo==='Edifício'?'Vários':'Por confirmar')+'</b>');
+  $('facts').innerHTML='<div><dt>Edifício</dt><dd>'+esc(b.nome)+'</dd></div><div><dt>Acesso</dt><dd>'+(r.acesso?esc(r.acesso):pend)+'</dd></div>';
+  $('ents').innerHTML=ks.map(k=>'<li><button type="button" data-e="'+esc(k)+'" aria-pressed="'+(k===ent)+'"><span class="nm">'+esc(E[k].nome)+'</span><small>'+esc(E[k].lado)+((r.passos[k]||[]).length?'':' · sem percurso ainda')+'</small></button></li>').join('');
+  const st=r.passos[ent]||[];
+  if(st.length){
+    $('steps').innerHTML=st.map((s,i)=>
+      '<li class="'+(s.ok?'':'todo')+'"><span class="n">'+(i+1)+'</span><div><p>'+esc(s.t)+(s.ok?'':' <em>· por confirmar</em>')+'</p>'+
+      (s.foto?'<img src="'+esc(s.foto)+'" alt="'+esc(s.t)+'" loading="lazy">':'<span class="nophoto">Fotografia por tirar</span>')+'</div></li>').join('')+
+      '<li class="end"><span class="n" aria-hidden="true">→</span><div><p>Chegou: '+esc(r.nome)+'.</p></div></li>';
+  }else{
+    const alt=ks.find(k=>k!==ent&&(r.passos[k]||[]).length);
+    $('steps').innerHTML='<li class="none-yet"><span class="n" aria-hidden="true">–</span><div><p>Ainda não temos o percurso a partir desta entrada.</p>'+
+      (alt?'<button class="linkbtn" type="button" data-e="'+esc(alt)+'">Ver a partir da '+esc(E[alt].nome)+'</button>':'<p class="nophoto" style="margin:0">Vamos registá-lo no levantamento no local.</p>')+'</div></li>';
+  }
+}
+
+function select(id,scroll){
+  const r=byId(id);if(!r)return;
+  cur=r;render();
+  if(location.hash!=='#'+id){try{history.replaceState(null,'','#'+id)}catch(e){}}
+  if(scroll)$('sala').scrollIntoView({block:'start'});
+}
+
+$('cols').innerHTML=D.edificios.map(b=>{
+  const rs=R.filter(r=>r.edificio===b.id&&r.tipo!=='Edifício').sort((x,y)=>x.nome.localeCompare(y.nome,'pt'));
+  return '<div><h3>'+esc(b.nome)+'</h3><p class="note">'+esc(b.nota)+'</p><ul>'+
+    (rs.length?rs.map(r=>'<li><a href="#'+esc(r.id)+'" data-id="'+esc(r.id)+'"><span>'+esc(r.nome)+'</span><span>'+(r.piso?'Piso '+esc(r.piso):'')+'</span></a></li>').join(''):'<li><p class="later">Salas a acrescentar</p></li>')+
+    '</ul></div>';
+}).join('');
+
+$('q').addEventListener('input',e=>showRes(search(e.target.value)));
+$('q').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){const f=$('res').querySelector('button');if(f)f.click()}
+  if(e.key==='Escape'){e.target.value='';showRes(null)}
+});
+$('res').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  select(t.dataset.id,true);$('q').value='';showRes(null);
+});
+$('cols').addEventListener('click',e=>{
+  const t=e.target.closest('a[data-id]');if(!t)return;
+  e.preventDefault();select(t.dataset.id,true);
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-e]');if(!t)return;
+  ent=t.dataset.e;render();
+});
+window.addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));if(byId(id)&&(!cur||id!==cur.id))select(id,true)});
+
+const start=byId(decodeURIComponent(location.hash.slice(1)));
+select(start?start.id:R[0].id,false);
+}
+</script>
+</body>
+</html>
